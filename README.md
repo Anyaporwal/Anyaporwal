@@ -1,3 +1,4 @@
+
 <p align="center">
   <img src="github_intro.gif" alt="Intro" />
 </p>
@@ -33,6 +34,18 @@
   <img src="https://img.shields.io/badge/IntelliJ%20IDEA-000000?style=flat-square&logo=intellijidea&logoColor=white"/>
   <img src="https://img.shields.io/badge/Canva-00C4CC?style=flat-square&logo=canva&logoColor=white"/>
   <img src="https://img.shields.io/badge/Lucidchart-F96B13?style=flat-square&logo=lucidchart&logoColor=white"/>
+</p>
+
+---
+
+## 🐍 Contribution Snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anyaporwal/Anyaporwal/output/github-contribution-grid-snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Anyaporwal/Anyaporwal/output/github-contribution-grid-snake.svg">
+    <img alt="GitHub Contribution Snake Animation" src="https://raw.githubusercontent.com/Anyaporwal/Anyaporwal/output/github-contribution-grid-snake.svg">
+  </picture>
 </p>
 
 ---
