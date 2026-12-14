@@ -1,4 +1,3 @@
-
 name: Generate Contribution Snake
 
 on:
@@ -22,12 +21,6 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-
-      - name: Slow Down Snake Animation
-        run: |
-          for file in dist/*.svg; do
-            sed -i 's/dur="[^"]*"/dur="30s"/g' "$file"
-          done
 
       - name: Publish Snake Animation
         uses: crazy-max/ghaction-github-pages@v4
