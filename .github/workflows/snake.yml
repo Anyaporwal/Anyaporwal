@@ -23,27 +23,36 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Slow Down Snake Animation
+      - name: Copy and Slow Down Snake Animation
         run: |
+          mkdir -p publish
+
           python3 - <<'PY'
           from pathlib import Path
-          import os
 
-          for file in Path("dist").glob("*.svg"):
+          source = Path("dist")
+          destination = Path("publish")
+          duration = "80000ms"
+
+          for file in source.glob("*.svg"):
               content = file.read_text(encoding="utf-8")
-              content = content.replace("51500ms", "80000ms")
 
-              temp_file = file.with_suffix(".tmp")
-              temp_file.write_text(content, encoding="utf-8")
-              os.replace(temp_file, file)
+              original = "51500ms"
+              count = content.count(original)
 
-              print(f"Updated: {file}")
+              content = content.replace(original, duration)
+
+              output_file = destination / file.name
+              output_file.write_text(content, encoding="utf-8")
+
+              print(f"Processed: {file.name}")
+              print(f"Animation timings updated: {count}")
           PY
 
       - name: Publish Snake Animation
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
-          build_dir: dist
+          build_dir: publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
